@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: lc4j-lab
+server:
+  port: 8888
+
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://localhost:11434     # BẮT BUỘC: thiếu base-url thì bean không được tạo
+      model-name: qwen3-coder:30b
+      temperature: 0.2
+      num-ctx: 8192
+      think: false
+      timeout: PT120S
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:                 # dùng ở Chương 03
+      base-url: http://localhost:11434
+      model-name: qwen3-coder:30b
+      num-ctx: 8192
+      think: false
+      timeout: PT120S
+    embedding-model:                      # dùng ở Chương 09
+      base-url: http://localhost:11434
+      model-name: qwen3-coder:30b
+      timeout: PT60S
+
+logging:
+  level:
+    dev.langchain4j: DEBUG                # cần để thấy log request/response
